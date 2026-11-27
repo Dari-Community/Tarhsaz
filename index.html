@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>طرح‌ساز | Dari Community</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./assets/favicon-16x16.png">
+    <link rel="manifest" href="/assets/site.webmanifest">
+    <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+<header>
+    <div class="brand">
+        <img src="assets/dari-community-logo.png" alt="لوگوی دری کامیونیتی" class="logo">
+        <div>طرح‌ساز <small>کلمات خود را به طرح‌های زیبا تبدیل کنید</small></div>
+    </div>
+    <div class="community">Dari Community</div>
+</header>
+<div class="mobile-tools">
+    <button class="btn" data-panel="editor">✍️ متن</button>
+    <button class="btn" data-panel="background">🎨 پس‌زمینه</button>
+</div>
+<main>
+    <section class="panel glass editor" id="editor">
+        <h3>ویرایش متن</h3>
+        <textarea id="text" maxlength="240">گاهی برای پیدا کردن راه، باید کمی از شلوغی فاصله گرفت.</textarea>
+        <div class="group"><label for="font">فونت</label><select id="font">
+            <option value="Vazirmatn">وزیرمتن</option>
+            <option value="Amiri">امیری</option>
+            <option value="Noto Naskh Arabic">نسخ</option>
+            <option value="Lateef">لطیف</option>
+            <option value="system-ui">فونت سیستم</option>
+            <option value="serif">سریف سیستم</option>
+            <option value="sans-serif">سنس سیستم</option>
+            <option value="monospace">مونو</option>
+        </select>
+            <div class="font-status"><span class="spinner" id="fontSpinner"></span><span id="fontStatus">فونت‌های سیستم بدون اینترنت هم کار می‌کنند.</span>
+            </div>
+        </div>
+        <div class="group"><label>اندازه متن: <span id="sizeLabel">38</span></label><input id="size" type="range"
+                                                                                           min="16" max="72" value="38">
+        </div>
+        <div class="group"><label>رنگ متن</label>
+            <div class="inline-colors" id="textColors"></div>
+        </div>
+        <div class="group"><label>تراز</label>
+            <div class="aligns">
+                <button class="btn" data-align="right">راست</button>
+                <button class="btn active" data-align="center">وسط</button>
+                <button class="btn" data-align="left">چپ</button>
+            </div>
+        </div>
+        <div class="group"><label>فاصله خطوط: <span id="spacingLabel">1.7</span></label><input id="spacing" type="range"
+                                                                                               min="1.2" max="2.4"
+                                                                                               step=".1" value="1.7">
+        </div>
+    </section>
+    <section class="preview glass">
+        <div class="preview-head"><span>پیش‌نمایش</span><span id="dimension">1080 × 1080</span></div>
+        <div class="canvas-box">
+            <canvas id="canvas" width="1080" height="1080"></canvas>
+        </div>
+        <p class="hint">طرح خود را بسازید و به صورت PNG ذخیره کنید.</p></section>
+    <section class="panel glass background" id="background">
+        <h3>پس‌زمینه دلخواه</h3>
+        <div class="tabs">
+            <button class="btn active" data-bgmode="solid">رنگ</button>
+            <button class="btn" data-bgmode="gradient">گرادیانت</button>
+            <button class="btn" data-bgmode="image">تصویر</button>
+        </div>
+        <div class="bg-options" id="solidPanel"><label class="sub-label">انتخاب رنگ</label>
+            <div class="color-row"><input type="color" id="solidColor" value="#17172a"><span class="caption">هر رنگی که دوست دارید</span>
+            </div>
+            <div class="inline-colors" id="bgSwatches" style="margin-top:12px"></div>
+        </div>
+        <div class="bg-options" id="gradientPanel" hidden><label class="sub-label">ترکیب دو رنگ</label>
+            <div class="gradient-controls"><label>رنگ اول <input type="color" id="grad1" value="#312e81"></label><label>رنگ
+                دوم <input type="color" id="grad2" value="#c084fc"></label></div>
+            <label class="sub-label" style="margin-top:14px">جهت</label><select id="gradDirection">
+                <option value="diagonal">مورب</option>
+                <option value="horizontal">افقی</option>
+                <option value="vertical">عمودی</option>
+            </select></div>
+        <div class="bg-options" id="imagePanel" hidden><label class="sub-label">تصویر دلخواه</label>
+            <div class="upload"><input type="file" id="imageFile" accept="image/*"></div>
+            <p class="hint">تصویر در مرورگر شما پردازش می‌شود و به سرور ارسال نمی‌شود.</p>
+            <button class="btn" id="removeImage" style="margin-top:10px">حذف تصویر</button>
+        </div>
+        <div class="group"><label>شفافیت لایه پس‌زمینه تصویر: <span id="overlayLabel">0</span>%</label><input
+                id="overlay" type="range" min="0" max="80" value="0"></div>
+    </section>
+</main>
+<div class="actions">
+    <button class="btn" id="reset">بازنشانی</button>
+    <div class="size-buttons">
+        <button class="btn active" data-size="square">پست ۱:۱</button>
+        <button class="btn" data-size="story">استوری ۹:۱۶</button>
+    </div>
+    <button class="btn primary" id="download">دانلود PNG ↓</button>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
